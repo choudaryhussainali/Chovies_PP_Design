@@ -1,4 +1,4 @@
-/* Chovies · Bedtime Buddy product page interactions */
+/* Chovies · Kid’s Brain Health Treats product page interactions */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -76,7 +76,7 @@
   });
 
   /* ---------- Pricing ---------- */
-  const BASE = 34, SUB_OFF = 0.20, GUMMIES = 60;
+  const BASE = 34, SUB_OFF = 0.20, GUMMIES = 28;
   const state = { bags: 1, off: 0, plan: 'sub', qty: 1 };
   const unitPrice = () => {
     const bundle = BASE * state.bags * (1 - state.off / 100);
@@ -137,7 +137,7 @@
       <div class="cart-item">
         <img src="images/pouch-close.jpg" alt="" />
         <div class="cart-item__info">
-          <b>Bedtime Buddy</b>
+          <b>Kid’s Brain Health Treats</b>
           <span>${c.bags} bag${c.bags > 1 ? 's' : ''} · ${c.plan === 'sub' ? 'Every 30 days' : 'One-time'}</span>
           <span>Qty ${c.qty}</span>
           <button class="cart-item__remove" data-remove="${i}">Remove</button>
@@ -238,7 +238,7 @@
   /* ---------- Count-up stats ---------- */
   const countUp = el => {
     const end = +el.dataset.count, dur = 1400, t0 = performance.now();
-    const tick = t => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+    const tick = t => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + (el.dataset.suffix || ''); if (p < 1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
   };
 
