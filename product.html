@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fredoka:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="site.css?v=1" />
 </head>
 <body>
 
@@ -38,9 +39,9 @@
   <!-- Announcement -->
   <div class="announce" role="region" aria-label="Announcements">
     <div class="announce__track" data-rotator>
-      <p class="is-active">Free shipping on orders over $60. No code needed.</p>
-      <p>Subscribe &amp; save 20% on every bag, cancel anytime.</p>
-      <p>30-day happy kids guarantee.</p>
+      <p class="is-active">Free UK delivery on orders over £30.</p>
+      <p>Subscribe &amp; save 15% on every pack. Cancel anytime.</p>
+      <p>Join the list for 10% off your first order.</p>
     </div>
   </div>
 
@@ -49,14 +50,11 @@
     <div class="container header__inner">
       <button class="icon-btn header__menu" aria-label="Open menu" data-menu-open><svg><use href="#i-menu"/></svg></button>
       <nav class="header__nav" aria-label="Primary">
-        <a href="index.html">Home</a>
-        <a href="#ingredients">Ingredients</a>
-        <a href="#science">Why Chovies</a>
-        <a href="#reviews">Reviews</a>
+        <a href="shop.html">Shop</a><a href="index.html#why">Why DHA</a><a href="process.html">How it's made</a><a href="about.html">Our story</a><a href="faq.html">FAQs</a>
       </nav>
       <a href="index.html" class="header__logo" aria-label="Chovies home"><img src="images/logo-navy.png" alt="Chovies" width="640" height="146" /></a>
       <div class="header__actions">
-        <button class="icon-btn" aria-label="Account"><svg><use href="#i-user"/></svg></button>
+        <a class="icon-btn header__account" href="account.html" aria-label="Account"><svg><use href="#i-user"/></svg></a>
         <button class="cart-btn" data-cart-open aria-label="Open cart">
           <svg><use href="#i-bag"/></svg><span class="cart-btn__label">Cart</span><span class="cart-btn__count" data-cart-count>0</span>
         </button>
@@ -69,7 +67,7 @@
     <div class="drawer__panel">
       <div class="drawer__head"><img src="images/logo-navy.png" alt="Chovies" class="drawer__logo" /><button class="icon-btn" data-menu-close aria-label="Close menu"><svg><use href="#i-x"/></svg></button></div>
       <nav class="drawer__nav">
-        <a href="#">Shop all</a><a href="#ingredients" data-menu-close>Ingredients</a><a href="#science" data-menu-close>Why Chovies</a><a href="#reviews" data-menu-close>Reviews</a><a href="#faq" data-menu-close>FAQs</a>
+        <a href="shop.html">Shop</a><a href="index.html#why">Why DHA</a><a href="process.html">How it's made</a><a href="about.html">Our story</a><a href="faq.html">FAQs</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a><a href="account.html">Account</a>
       </nav>
     </div>
     <div class="drawer__scrim" data-menu-close></div>
@@ -122,7 +120,7 @@
               <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
               <span><strong>4.9</strong> · 1,248 reviews</span>
             </a>
-            <p class="buybox__lede">Chovies are a premium high-purity, third-party tested Vegan 250mg DHA that supports brain function. Algae original sourced DHA, made cold and sealed fresh in its own sachet for high absorption.</p>
+            <p class="buybox__lede">One soft, tropical Chovies a day with 250 mg of fish-free algal DHA<sup>†</sup>. The DHA filling is prepared gently at 30–45°C, third-party tested, and every Chovies is sealed alone in nitrogen foil.</p>
             <div class="moods">
               <span class="moods__label">Made for</span>
               <ul class="moods__grid">
@@ -147,17 +145,17 @@
           </div>
 
           <div class="option-group">
-            <div class="option-group__label"><span>How many Chovies?</span><span class="muted" data-per-gummy>$0.57 per gummy</span></div>
-            <div class="bundles" role="radiogroup" aria-label="Number of bags">
-              <button class="bundle is-active" role="radio" aria-checked="true" data-bags="1" data-off="0">
-                <span class="bundle__qty">1 bag</span><span class="bundle__sub">28 School Days</span>
+            <div class="option-group__label"><span>Choose your pack</span><span class="muted" data-per-gummy>83p a day</span></div>
+            <div class="bundles" role="radiogroup" aria-label="Pack size">
+              <button class="bundle" role="radio" aria-checked="false" data-pack="trial">
+                <span class="bundle__qty">7 days</span><span class="bundle__sub">Trial · £7.99</span>
               </button>
-              <button class="bundle" role="radio" aria-checked="false" data-bags="2" data-off="10">
+              <button class="bundle is-active" role="radio" aria-checked="true" data-pack="p30">
                 <span class="bundle__flag">Most loved</span>
-                <span class="bundle__qty">2 bags</span><span class="bundle__sub">Save 10%</span>
+                <span class="bundle__qty">30 days</span><span class="bundle__sub">£24.99</span>
               </button>
-              <button class="bundle" role="radio" aria-checked="false" data-bags="3" data-off="15">
-                <span class="bundle__qty">3 bags</span><span class="bundle__sub">Save 15%</span>
+              <button class="bundle" role="radio" aria-checked="false" data-pack="p60">
+                <span class="bundle__qty">60 days</span><span class="bundle__sub">Best value · £44.99</span>
               </button>
             </div>
           </div>
@@ -167,9 +165,9 @@
               <input type="radio" name="plan" value="sub" checked />
               <span class="plan__radio"></span>
               <span class="plan__body">
-                <span class="plan__row"><span class="plan__name">Subscribe &amp; save <span class="tag">20% off</span></span><span class="plan__price"><b data-price-sub>$27.20</b><s data-price-compare>$34.00</s></span></span>
+                <span class="plan__row"><span class="plan__name">Subscribe &amp; save <span class="tag">15% off</span></span><span class="plan__price"><b data-price-sub>£21.24</b><s data-price-compare>£24.99</s></span></span>
                 <ul class="plan__perks">
-                  <li><svg><use href="#i-check"/></svg> Delivered every 28 days, free shipping</li>
+                  <li><svg><use href="#i-check"/></svg> Delivered every 30 days</li>
                   <li><svg><use href="#i-check"/></svg> Skip, pause or cancel anytime</li>
                   <li><svg><use href="#i-check"/></svg> Hassle-free for busy parents</li>
                 </ul>
@@ -179,7 +177,7 @@
               <input type="radio" name="plan" value="once" />
               <span class="plan__radio"></span>
               <span class="plan__body">
-                <span class="plan__row"><span class="plan__name">One-time purchase</span><span class="plan__price"><b data-price-once>$34.00</b></span></span>
+                <span class="plan__row"><span class="plan__name">One-time purchase</span><span class="plan__price"><b data-price-once>£24.99</b></span></span>
               </span>
             </label>
           </div>
@@ -191,7 +189,7 @@
               <button data-qty="1" aria-label="Increase"><svg><use href="#i-plus"/></svg></button>
             </div>
             <button class="btn btn--primary btn--block" data-add-to-cart>
-              <span>Add to cart</span><span class="btn__sep"></span><span data-atc-price>$27.20</span>
+              <span>Add to cart</span><span class="btn__sep"></span><span data-atc-price>£21.24</span>
             </button>
           </div>
 
@@ -203,35 +201,30 @@
 
           <div class="accordion accordion--color" data-accordion>
             <details open>
-              <summary class="acc--sky"><span class="acc__icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#64C3F2" stroke="#2C2D42" stroke-width="3"/><circle cx="24" cy="20" r="9" fill="#fff" opacity=".28"/><path d="M32 46s-13-7.6-13-17.2A7.4 7.4 0 0132 24.4a7.4 7.4 0 0113 4.4C45 38.4 32 46 32 46z" fill="#FFFEE9" stroke="#2C2D42" stroke-width="3" stroke-linejoin="round"/><path d="M25.5 29.5a3.6 3.6 0 013.4-3" fill="none" stroke="#64C3F2" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="acc__title">Superior to regular gummies?</span><span class="acc__toggle"><svg><use href="#i-plus"/></svg></span></summary>
-              <div class="accordion__body"><p>Chovies are made for growing kids aged 3+ whose DHA deserves a gentler start. Most gummies are cooked at 70–110°C and dried for days, cold-made, vacuum-sealed Chovies understand the sensitivity of DHA.</p></div>
+              <summary class="acc--sky"><span class="acc__icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#64C3F2" stroke="#2C2D42" stroke-width="3"/><circle cx="24" cy="20" r="9" fill="#fff" opacity=".28"/><path d="M32 46s-13-7.6-13-17.2A7.4 7.4 0 0132 24.4a7.4 7.4 0 0113 4.4C45 38.4 32 46 32 46z" fill="#FFFEE9" stroke="#2C2D42" stroke-width="3" stroke-linejoin="round"/><path d="M25.5 29.5a3.6 3.6 0 013.4-3" fill="none" stroke="#64C3F2" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="acc__title">How are Chovies different?</span><span class="acc__toggle"><svg><use href="#i-plus"/></svg></span></summary>
+              <div class="accordion__body"><p>Chovies are made for children aged 4–12. Most gummies are cooked at 70–110°C and dried for days. In Chovies, the DHA filling is prepared at 30–45°C and kept apart from the shell, then sealed in nitrogen foil.</p></div>
             </details>
             <details>
-              <summary class="acc--mint"><span class="acc__icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#8FD9A8" stroke="#2C2D42" stroke-width="3"/><circle cx="24" cy="20" r="9" fill="#fff" opacity=".28"/><path d="M30 15c1.2 8.6 4.4 11.8 13 13-8.6 1.2-11.8 4.4-13 13-1.2-8.6-4.4-11.8-13-13 8.6-1.2 11.8-4.4 13-13z" fill="#FFFEE9" stroke="#2C2D42" stroke-width="3" stroke-linejoin="round"/><path d="M44 37l1.2 2.8 2.8 1.2-2.8 1.2L44 45l-1.2-2.8L40 41l2.8-1.2z" fill="#2C2D42"/></svg></span><span class="acc__title">Benefits</span><span class="acc__toggle"><svg><use href="#i-plus"/></svg></span></summary>
-              <div class="accordion__body"><ul class="ticks"><li>Supports a calm, relaxed wind-down*</li><li>Helps build a consistent bedtime ritual</li><li>Gentle botanicals, no artificial colours</li><li>Tastes like raspberries, not medicine</li></ul></div>
+              <summary class="acc--mint"><span class="acc__icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#8FD9A8" stroke="#2C2D42" stroke-width="3"/><circle cx="24" cy="20" r="9" fill="#fff" opacity=".28"/><path d="M30 15c1.2 8.6 4.4 11.8 13 13-8.6 1.2-11.8 4.4-13 13-1.2-8.6-4.4-11.8-13-13 8.6-1.2 11.8-4.4 13-13z" fill="#FFFEE9" stroke="#2C2D42" stroke-width="3" stroke-linejoin="round"/><path d="M44 37l1.2 2.8 2.8 1.2-2.8 1.2L44 45l-1.2-2.8L40 41l2.8-1.2z" fill="#2C2D42"/></svg></span><span class="acc__title">Why parents choose Chovies</span><span class="acc__toggle"><svg><use href="#i-plus"/></svg></span></summary>
+              <div class="accordion__body"><ul class="ticks"><li>250 mg algal DHA in every Chovies<sup>†</sup></li><li>Fish-free, so no fishy taste</li><li>Vegan, gelatin-free and halal<sup>†</sup></li><li>One sealed sachet a day, nothing to measure</li></ul></div>
             </details>
             <details>
               <summary class="acc--sun"><span class="acc__icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#FFE500" stroke="#2C2D42" stroke-width="3"/><circle cx="24" cy="20" r="9" fill="#fff" opacity=".28"/><path d="M43 37.5A12.5 12.5 0 0127.5 22a13 13 0 1015.5 15.5z" fill="#FFFEE9" stroke="#2C2D42" stroke-width="3" stroke-linejoin="round"/><path d="M42 17l1.3 2.7 2.7 1.3-2.7 1.3L42 25l-1.3-2.7L38 21l2.7-1.3z" fill="#F2742A"/></svg></span><span class="acc__title">Recommended use</span><span class="acc__toggle"><svg><use href="#i-plus"/></svg></span></summary>
-              <div class="accordion__body"><p>Ages 4+: chew 1 gummy 30 minutes before bed. Ages 8+: chew 1 to 2 gummies. Do not exceed the recommended amount. Always check with your paediatrician before starting a new supplement.</p></div>
+              <div class="accordion__body"><p>Ages 4–12: one Chovies a day, chewed, at any time that suits your routine. Do not exceed one a day. Supervise children while they chew. Speak to your GP or pharmacist if you have questions.</p></div>
             </details>
             <details>
               <summary class="acc--pink"><span class="acc__icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#F7A8CB" stroke="#2C2D42" stroke-width="3"/><circle cx="24" cy="20" r="9" fill="#fff" opacity=".28"/><path d="M19 45c0-14 9-24 26-25 1 17-9 25-26 25z" fill="#FFFEE9" stroke="#2C2D42" stroke-width="3" stroke-linejoin="round"/><path d="M19 45l15-15M28 36.5v-6M33 31.5h-5.5" fill="none" stroke="#2C2D42" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="acc__title">Ingredient facts</span><span class="acc__toggle"><svg><use href="#i-plus"/></svg></span></summary>
               <div class="accordion__body">
                 <table class="facts">
-                  <tr><th colspan="2">Serving size 1 gummy · 60 servings</th></tr>
-                  <tr><td>Reishi Mushroom</td><td>50 mg</td></tr>
-                  <tr><td>L-Theanine</td><td>50 mg</td></tr>
-                  <tr><td>Passion Flower</td><td>10 mg</td></tr>
-                  <tr><td>Lemon Balm</td><td>10 mg</td></tr>
-                  <tr><td>Chamomile</td><td>10 mg</td></tr>
-                  <tr><td>Valerian Root</td><td>10 mg</td></tr>
+                  <tr><th colspan="2">Per Chovies (1 a day)</th></tr>
+                  <tr><td>DHA (from algal oil)</td><td>250 mg<sup>†</sup></td></tr>
                 </table>
-                <p class="small">Other ingredients: organic tapioca syrup, organic cane sugar, pectin, natural raspberry flavour, citric acid, fruit and vegetable juice (colour).</p>
+                <p class="small">Full ingredient list and allergen information: see <a class="link-u" href="ingredients.html">What's inside</a>.</p>
               </div>
             </details>
             <details>
               <summary class="acc--tang"><span class="acc__icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#FFB37E" stroke="#2C2D42" stroke-width="3"/><circle cx="24" cy="20" r="9" fill="#fff" opacity=".28"/><path d="M15 23h19v16H15z" fill="#FFFEE9" stroke="#2C2D42" stroke-width="3" stroke-linejoin="round"/><path d="M34 28h7l5 5.5V39H34z" fill="#F2742A" stroke="#2C2D42" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="41" r="3.6" fill="#2C2D42"/><circle cx="40" cy="41" r="3.6" fill="#2C2D42"/><circle cx="22" cy="41" r="1.2" fill="#FFFEE9"/><circle cx="40" cy="41" r="1.2" fill="#FFFEE9"/></svg></span><span class="acc__title">Shipping &amp; returns</span><span class="acc__toggle"><svg><use href="#i-plus"/></svg></span></summary>
-              <div class="accordion__body"><p>Orders ship within 1 business day. Not a happy sleeper within 30 nights? Tell us and we'll refund you, no need to send anything back.</p></div>
+              <div class="accordion__body"><p>Free UK delivery over £30, dispatched within 1 working day. Not keen on their first pack? Our 30-day happy guarantee has you covered. See <a class="link-u" href="returns.html">returns</a>.</p></div>
             </details>
           </div>
         </div>
@@ -579,22 +572,23 @@
   <footer class="footer">
     <svg class="footer__wave" viewBox="0 0 1400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V40c40-30 100-30 140 0s100 30 140 0 100-30 140 0 100 30 140 0 100-30 140 0 100 30 140 0 100-30 140 0 100 30 140 0 100-30 140 0 100 30 140 0V80z" fill="currentColor"/></svg>
     <div class="footer__inner">
-      <div class="container footer__grid">
+      <div class="container footer__grid footer__grid--4">
         <div class="footer__brand">
           <img src="images/logo-white.png" alt="Chovies" class="footer__logo" />
-          <p>Psst… get bedtime tips, new flavour drops and 10% off your first order.</p>
+          <p>Psst… get routine tips, the three-question checklist and 10% off your first order.</p>
           <form class="newsletter" data-newsletter>
             <input type="email" placeholder="Your email" aria-label="Email address" required />
             <button class="btn btn--yellow" type="submit">Join</button>
           </form>
         </div>
-        <div class="footer__col"><h4>Shop</h4><a href="#">Bedtime Buddy</a><a href="#">Bundles</a><a href="#">Gift cards</a></div>
-        <div class="footer__col"><h4>Learn</h4><a href="#">Our story</a><a href="#ingredients">Ingredients</a><a href="#faq">FAQs</a></div>
-        <div class="footer__col"><h4>Help</h4><a href="#">Contact</a><a href="#">Shipping</a><a href="#">Returns</a></div>
+        <div class="footer__col"><h4>Shop</h4><a href="shop.html">Shop all</a><a href="product.html">Chovies DHA</a><a href="collection.html">Subscribe &amp; save</a><a href="shop.html#gift">Gift cards</a></div>
+        <div class="footer__col"><h4>Learn</h4><a href="about.html">Our story</a><a href="process.html">How it's made</a><a href="ingredients.html">What's inside</a><a href="journal.html">Journal</a></div>
+        <div class="footer__col"><h4>Help</h4><a href="faq.html">FAQs</a><a href="contact.html">Contact us</a><a href="shipping.html">Delivery</a><a href="returns.html">Returns</a><a href="account.html">My account</a></div>
       </div>
       <div class="container footer__legal">
-        <p>*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Consult your paediatrician before use.</p>
-        <p>© 2026 Chovies. All rights reserved.</p>
+        <nav class="footer__policies" aria-label="Policies"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="shipping.html">Shipping policy</a><a href="returns.html">Returns &amp; refunds</a><a href="subscription-terms.html">Subscription terms</a><a href="cookies.html">Cookie policy</a><a href="accessibility.html">Accessibility</a></nav>
+        <p>† Subject to final certification and the certificate of analysis. Food supplements should not replace a varied, balanced diet and healthy lifestyle. Do not exceed one Chovies a day. Supervise children while they chew. Speak to your GP or pharmacist if you have questions.</p>
+        <div class="footer__base"><p>© 2026 Chovies. All rights reserved.</p><ul class="pay-chips" aria-label="Payment methods"><li>Visa</li><li>Mastercard</li><li>Amex</li><li>PayPal</li><li>Apple Pay</li><li>Google Pay</li></ul></div>
       </div>
     </div>
   </footer>
@@ -603,21 +597,23 @@
   <div class="sticky-atc" data-sticky-atc aria-hidden="true">
     <div class="container sticky-atc__inner">
       <img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_102246_0e821c13-1939-40fc-aa02-fa7330c985a5.png" alt="" />
-      <div class="sticky-atc__info"><b>Kid’s Brain Health Chovies</b><span><span data-sticky-price>$27.20</span> · Subscribe &amp; save</span></div>
+      <div class="sticky-atc__info"><b>Kid’s Brain Health Chovies</b><span><span data-sticky-price>£21.24</span> · Subscribe &amp; save</span></div>
       <button class="btn btn--primary" data-add-to-cart>Add to cart</button>
     </div>
   </div>
 
   <!-- Cart drawer -->
+
   <div class="drawer drawer--right" data-cart aria-hidden="true">
     <div class="drawer__panel">
       <div class="drawer__head"><h3>Your cart</h3><button class="icon-btn" data-cart-close aria-label="Close cart"><svg><use href="#i-x"/></svg></button></div>
-      <div class="ship-meter"><p data-ship-text>You're $60.00 away from free shipping</p><div class="ship-meter__bar"><i data-ship-bar></i></div></div>
+      <div class="ship-meter"><p data-ship-text>Free UK delivery on orders over £30</p><div class="ship-meter__bar"><i data-ship-bar></i></div></div>
       <div class="cart-items" data-cart-items></div>
       <div class="drawer__foot">
-        <div class="cart-total"><span>Subtotal</span><b data-cart-total>$0.00</b></div>
-        <button class="btn btn--primary btn--block">Checkout</button>
-        <p class="small muted center">Taxes calculated at checkout</p>
+        <div class="cart-total"><span>Subtotal</span><b data-cart-total>£0.00</b></div>
+        <a href="cart.html" class="btn btn--primary btn--block">Checkout <svg><use href="#i-lock"/></svg></a>
+        <a href="cart.html" class="drawer__viewcart">View full cart</a>
+        <p class="small muted center">Delivery and discounts calculated at checkout</p>
       </div>
     </div>
     <div class="drawer__scrim" data-cart-close></div>
@@ -634,6 +630,7 @@
 
   <div class="toast" data-toast role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=pack2"></script>
+  <script src="cart.js?v=1"></script>
+  <script src="script.js?v=shop1"></script>
 </body>
 </html>
