@@ -337,15 +337,26 @@
       <div class="container">
         <div class="section-head section-head--row reveal">
           <div><span class="eyebrow eyebrow--tang">Parents on Chovies</span><h2>Real mornings, real kids.</h2></div>
-          <p class="h-shop__note">Sample frames for design. Creator videos drop in here.</p>
+          <div class="h-slider__nav">
+            <button class="h-slider__btn" data-slider-prev aria-label="Previous videos"><svg><use href="#i-arrow"/></svg></button>
+            <button class="h-slider__btn" data-slider-next aria-label="Next videos"><svg><use href="#i-arrow"/></svg></button>
+          </div>
         </div>
       </div>
-      <div class="h-reel" data-drag>
+      <div class="h-slider" data-slider>
+      <div class="h-reel" data-slider-track tabindex="0" aria-label="Parent videos, use arrow keys to scroll">
         <article class="h-vid"><img src="images/pouch-sky.jpg" alt="" loading="lazy" /><span class="h-vid__tag">Fish</span><button class="h-vid__play" aria-label="Play video"><svg><use href="#i-play"/></svg></button><p>“She won't touch fish. She asks for these.”</p></article>
         <article class="h-vid"><img src="images/gummies-close.jpg" alt="" loading="lazy" /><span class="h-vid__tag">Taste</span><button class="h-vid__play" aria-label="Play video"><svg><use href="#i-play"/></svg></button><p>“Tropical, soft, and nothing fishy at all.”</p></article>
         <article class="h-vid"><img src="images/pouch-close.jpg" alt="" loading="lazy" /><span class="h-vid__tag">How it's made</span><button class="h-vid__play" aria-label="Play video"><svg><use href="#i-play"/></svg></button><p>“I actually understand how it's made.”</p></article>
         <article class="h-vid"><img src="images/buddy-close.jpg" alt="" loading="lazy" /><span class="h-vid__tag">Dose</span><button class="h-vid__play" aria-label="Play video"><svg><use href="#i-play"/></svg></button><p>“One a day. That's the whole routine.”</p></article>
         <article class="h-vid"><img src="images/pouch-sky.jpg" alt="" loading="lazy" /><span class="h-vid__tag">Routine</span><button class="h-vid__play" aria-label="Play video"><svg><use href="#i-play"/></svg></button><p>“Breakfast, bag, Chovie, out the door.”</p></article>
+        <article class="h-vid"><img src="images/gummies-close.jpg" alt="" loading="lazy" /><span class="h-vid__tag">Sealed</span><button class="h-vid__play" aria-label="Play video"><svg><use href="#i-play"/></svg></button><p>“One sachet each morning. No sticky tub.”</p></article>
+        <article class="h-vid"><img src="images/buddy-close.jpg" alt="" loading="lazy" /><span class="h-vid__tag">School bag</span><button class="h-vid__play" aria-label="Play video"><svg><use href="#i-play"/></svg></button><p>“It goes in the bag and gets eaten. Win.”</p></article>
+      </div>
+      <div class="container h-slider__foot">
+        <div class="h-slider__progress" aria-hidden="true"><span data-slider-bar></span></div>
+        <p class="h-slider__note">Sample frames for design. Creator videos drop in here.</p>
+      </div>
       </div>
     </section>
 

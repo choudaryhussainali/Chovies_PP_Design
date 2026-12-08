@@ -52,12 +52,66 @@
     items.forEach(d => d.addEventListener('toggle', () => { if (d.open) items.forEach(o => { if (o !== d) o.open = false; }); }));
   });
 
-  /* Drag to scroll (video reel) */
-  $$('[data-drag]').forEach(el => {
-    let down = false, sx = 0, sl = 0;
-    el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = el.scrollLeft; el.style.cursor = 'grabbing'; });
-    window.addEventListener('pointerup', () => { down = false; el.style.cursor = ''; });
-    el.addEventListener('pointermove', e => { if (down) el.scrollLeft = sl - (e.clientX - sx); });
+  /* Video slider: native scroll + snap (smooth on touch), arrows, progress, mouse drag */
+  $$('[data-slider]').forEach(root => {
+    const track = $('[data-slider-track]', root);
+    const section = root.closest('section');
+    const prev = $('[data-slider-prev]', section), next = $('[data-slider-next]', section);
+    const bar = $('[data-slider-bar]', root);
+    if (!track) return;
+    const cards = () => $$('.h-vid', track);
+    const step = () => { const c = cards(); if (c.length < 2) return track.clientWidth; return c[1].offsetLeft - c[0].offsetLeft; };
+    const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+    const go = dir => {
+      const per = Math.max(1, Math.floor((track.clientWidth - 40) / step()));
+      track.scrollBy({ left: dir * step() * per, behavior: 'smooth' });
+    };
+    const update = () => {
+      const max = maxScroll(), x = track.scrollLeft;
+      if (prev) prev.disabled = x <= 2;
+      if (next) next.disabled = x >= max - 2;
+      if (bar) {
+        const ratio = Math.min(1, track.clientWidth / track.scrollWidth);
+        const pct = max ? x / max : 0;
+        bar.style.width = (ratio * 100) + '%';
+        bar.style.transform = `translateX(${pct * (1 / ratio - 1) * 100}%)`;
+      }
+    };
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    if (prev) prev.addEventListener('click', () => go(-1));
+    if (next) next.addEventListener('click', () => go(1));
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+
+    // Mouse drag (touch keeps native scrolling); snaps to the nearest card on release
+    let down = false, moved = false, sx = 0, sl = 0;
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; sx = e.clientX; sl = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add('is-dragging'); }
+      if (moved) track.scrollLeft = sl - dx;
+    });
+    const release = () => {
+      if (!down) return; down = false;
+      if (!moved) return;
+      const s = step(), first = cards()[0];
+      const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+      const base = first ? first.offsetLeft - pad : 0;
+      const target = Math.round((track.scrollLeft - base) / s) * s + base;
+      track.classList.remove('is-dragging');
+      track.scrollTo({ left: Math.max(0, Math.min(maxScroll(), target)), behavior: 'smooth' });
+    };
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    update();
   });
 
   /* Reveal on scroll */
