@@ -347,3 +347,7 @@ sup { font-size: .55em; line-height: 0; position: relative; top: -.6em; vertical
   .h-cta__sticker b { font-size: 28px; }
 }
 
+@media (min-width: 961px) {
+  .h-sticker { right: auto; left: 56%; top: 62%; bottom: auto; width: 118px; height: 118px; }
+  .h-sticker b { font-size: 34px; }
+}
