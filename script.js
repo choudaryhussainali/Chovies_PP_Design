@@ -135,7 +135,7 @@
     }
     wrap.innerHTML = cartItems.map((c, i) => `
       <div class="cart-item">
-        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_100645_43fa0c22-8137-4fb6-84aa-68ea2f72e116.png" alt="" />
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_102246_0e821c13-1939-40fc-aa02-fa7330c985a5.png" alt="" />
         <div class="cart-item__info">
           <b>Kid’s Brain Health Treats</b>
           <span>${c.bags} bag${c.bags > 1 ? 's' : ''} · ${c.plan === 'sub' ? 'Every 30 days' : 'One-time'}</span>
