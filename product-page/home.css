@@ -75,14 +75,14 @@ sup { font-size: .55em; line-height: 0; position: relative; top: -.6em; vertical
 .h-stat__title { margin-top: 18px; max-width: 16ch; }
 .h-stat__title span { color: var(--peach-ink); white-space: nowrap; }
 .h-stat__lede { margin-top: 18px; font-size: 17px; line-height: 1.65; color: var(--navy-80); max-width: 440px; }
-.h-figs { margin: clamp(32px, 4vw, 48px) 0 0; border-top: 1px solid var(--hair); }
-.h-figs__row { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); align-items: center; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--hair); }
-.h-figs dt { font-family: var(--f-display); font-weight: 600; font-size: clamp(54px, 6vw, 84px); line-height: .9; letter-spacing: -.045em; color: var(--navy); }
-.h-figs dt span { font-size: .38em; letter-spacing: 0; margin-left: 4px; color: var(--navy-60); }
-.h-figs__row--low dt { color: var(--peach-ink); }
-.h-figs__row--low dt span { color: var(--peach-ink); opacity: .7; }
-.h-figs dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--navy-60); }
-.h-figs dd b { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
+.h-figs { margin: 34px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); max-width: 480px; }
+.h-figs__row { display: flex; flex-direction: column; gap: 12px; padding: 22px 24px 22px 0; }
+.h-figs__row + .h-figs__row { padding-left: 24px; border-left: 1px solid var(--hair); }
+.h-figs dt { font-family: var(--f-display); font-weight: 500; font-size: 34px; line-height: 1; letter-spacing: -.02em; color: var(--navy); }
+.h-figs dt span { font-size: .5em; margin-left: 3px; letter-spacing: 0; color: var(--navy-60); }
+.h-figs__row--low dt, .h-figs__row--low dt span { color: var(--peach-ink); }
+.h-figs dd { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--navy-60); }
+.h-figs dd b { display: block; margin-bottom: 3px; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
 .h-stat__src { margin: 16px 0 0; font-size: 12.5px; color: var(--navy-60); }
 
 /* ---------- Proofs ---------- */
@@ -255,7 +255,7 @@ sup { font-size: .55em; line-height: 0; position: relative; top: -.6em; vertical
   .h-clouds { height: 70px; }
   .h-hero { padding-bottom: 100px; }
   .h-stat__photo { aspect-ratio: 5 / 4; }
-  .h-figs__row { grid-template-columns: 130px minmax(0, 1fr); gap: 16px; }
+  .h-figs dt { font-size: 30px; }
   .h-steps { grid-template-columns: minmax(0, 1fr); }
   .h-step { min-height: 0; }
   .h-step h3 { margin-top: 14px; }
