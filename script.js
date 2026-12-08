@@ -1,4 +1,4 @@
-/* Chovies · Kid’s Brain Health Treats product page interactions */
+/* Chovies · Kid’s Brain Health Chovies product page interactions */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -137,7 +137,7 @@
       <div class="cart-item">
         <img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_102246_0e821c13-1939-40fc-aa02-fa7330c985a5.png" alt="" />
         <div class="cart-item__info">
-          <b>Kid’s Brain Health Treats</b>
+          <b>Kid’s Brain Health Chovies</b>
           <span>${c.bags} bag${c.bags > 1 ? 's' : ''} · ${c.plan === 'sub' ? 'Every 30 days' : 'One-time'}</span>
           <span>Qty ${c.qty}</span>
           <button class="cart-item__remove" data-remove="${i}">Remove</button>
