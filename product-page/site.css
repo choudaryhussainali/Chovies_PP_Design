@@ -524,3 +524,11 @@
 .facts-band .stat-card b small { color: var(--navy-60); }
 .facts-band .stat-card span { color: var(--navy-80); font-size: 14.5px; line-height: 1.5; }
 @media (max-width: 640px) { .facts-band__grid { grid-template-columns: 1fr 1fr; } .stat-card img { width: 84px; height: 84px; } .facts-band__grid > .stat-card { padding: 14px 16px 22px; } }
+
+/* ---------- 3D icons on product + homepage stats ---------- */
+.stat__icon, .fig-icon { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 24px; background: var(--white); box-shadow: 0 0 0 1px rgba(44,45,66,.06), 0 14px 28px -18px rgba(44,45,66,.35); margin-bottom: 14px; overflow: hidden; }
+.stat__icon img, .fig-icon img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.12); transition: transform .5s var(--ease); }
+.stat:hover .stat__icon img, .h-figs__row:hover .fig-icon img { transform: scale(1.2) rotate(-6deg); }
+.fig-icon { width: 64px; height: 64px; border-radius: 18px; margin-bottom: 2px; }
+.h-figs__row--low .fig-icon img { filter: grayscale(.35) opacity(.85); }
+@media (max-width: 640px) { .stat__icon { width: 64px; height: 64px; border-radius: 18px; } }
