@@ -4,8 +4,8 @@
   const IMG = 'https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_';
   const CATALOG = {
     trial: { name: '7-day trial', sub: '7 Chovies', price: 7.99, subscribable: false, img: IMG + '071403_e1b22e6a-085f-43b1-af5d-834cb6d38471.png' },
-    p30:   { name: '30-day pack', sub: '30 Chovies', price: 24.99, subscribable: true, img: IMG + '102242_fa258744-8dac-4586-8780-ad6b1ec51382.png' },
-    p60:   { name: '60-day pack', sub: '60 Chovies', price: 44.99, subscribable: true, img: IMG + '102110_775de574-399c-4cfe-a68a-aa3b2acc6eb7.png' },
+    p30:   { name: '1 pack', sub: '28 Chovies', price: 24.99, subscribable: true, img: IMG + '102242_fa258744-8dac-4586-8780-ad6b1ec51382.png' },
+    p60:   { name: '2 packs', sub: '56 Chovies', price: 44.99, subscribable: true, img: IMG + '102110_775de574-399c-4cfe-a68a-aa3b2acc6eb7.png' },
     gift:  { name: 'Chovies gift card', sub: 'Sent by email', price: 25.00, subscribable: false, img: IMG + '102245_a8df6491-bbdd-44e7-ba8f-ee54c9c270b4.png' }
   };
   const SUB_OFF = 0.15, FREE_SHIP = 30, SHIP = 3.49, KEY = 'chovies-cart-v1';
@@ -46,7 +46,7 @@
   };
   window.ChoviesCart = api;
 
-  const planLabel = i => i.plan === 'sub' ? 'Every 30 days · save 15%' : (CATALOG[i.id].subscribable ? 'One-time purchase' : CATALOG[i.id].sub);
+  const planLabel = i => i.plan === 'sub' ? 'Every 28 days · save 15%' : (CATALOG[i.id].subscribable ? 'One-time purchase' : CATALOG[i.id].sub);
   const lineHTML = (i, k, big) => {
     const p = CATALOG[i.id];
     return `<div class="cart-line${big ? ' cart-line--page' : ''}">

@@ -109,8 +109,8 @@ def returns():
 
 def subs():
     return legal_page("subscription-terms.html", "Subscription terms", "How subscribe &amp; save works, and how to change or cancel it.", [
-        ("How it works", P("When you choose subscribe &amp; save, you agree to receive a new pack every 30 days, billed automatically to your saved payment method, until you cancel. Subscriptions save 15% on the one-time price.")),
-        ("Billing", P("Your first payment is taken when you place your order. Each renewal is charged on your billing date, every 30 days. We'll email you a reminder 3 days before each charge.")),
+        ("How it works", P("When you choose subscribe &amp; save, you agree to receive new packs every 28 days, billed automatically to your saved payment method, until you cancel. Subscriptions save 15% on the one-time price.")),
+        ("Billing", P("Your first payment is taken when you place your order. Each renewal is charged on your billing date, every 28 days. We'll email you a reminder 3 days before each charge.")),
         ("Skip, pause or change", P("From your <a href=\"account.html\">account</a> you can skip a delivery, pause for up to 3 months, change your pack, move your billing date or update your address and payment details at any time before your next billing date.")),
         ("Cancelling", P(f"There's no minimum term. You can cancel at any time from your account, or by emailing <a href=\"mailto:{EMAIL}\">{EMAIL}</a>. Cancellations made before your next billing date take effect immediately and you won't be charged again.")),
         ("Price changes", P("If our prices change, we'll email you at least 30 days before the new price applies to your subscription, so you can cancel or change it if you want to.")),

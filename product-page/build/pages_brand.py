@@ -20,10 +20,10 @@ def about():
 
     <section class="facts-band">
       <div class="container facts-band__grid">
-        <div class="reveal"><b>250<small>mg</small></b><span>algal DHA in every Chovies<sup>†</sup></span></div>
-        <div class="reveal"><b>30–45<small>°C</small></b><span>gentle temperature for the DHA filling</span></div>
-        <div class="reveal"><b>&lt;1<small>%</small></b><span>oxygen in every nitrogen-flushed sachet</span></div>
-        <div class="reveal"><b>4–12</b><span>the ages we make Chovies for</span></div>
+        <div class="stat-card stat-card--butter reveal"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_112319_ac299c85-1f8e-4410-b6e4-ec4e05ae4145.png" alt="" loading="lazy" /><b>250<small>mg</small></b><span>algal DHA in every Chovies<sup>†</sup></span></div>
+        <div class="stat-card stat-card--sky reveal"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_112321_58751e8e-5ec6-42e6-8878-8d2b32db6e58.png" alt="" loading="lazy" /><b>30–45<small>°C</small></b><span>gentle temperature for the DHA filling</span></div>
+        <div class="stat-card stat-card--mint reveal"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_112319_7c7ccb6b-c8be-407f-97a4-266236a08458.png" alt="" loading="lazy" /><b>&lt;1<small>%</small></b><span>oxygen in every nitrogen-flushed sachet</span></div>
+        <div class="stat-card stat-card--lilac reveal"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_112321_2757e646-d851-44ce-9d46-0756398f9d9b.png" alt="" loading="lazy" /><b>4–12</b><span>the ages we make Chovies for</span></div>
       </div>
     </section>
 
@@ -263,7 +263,7 @@ FAQS = [
         ("Do you deliver outside the UK?", "Not yet. We'll announce new countries on our newsletter first."),
     ]),
     ("Subscriptions", [
-        ("How does the subscription work?", "Save 15% with a delivery every 30 days. Skip, pause or cancel anytime from your account."),
+        ("How does the subscription work?", "Save 15% with a delivery every 28 days. Skip, pause or cancel anytime from your account."),
         ("Can I cancel anytime?", "Yes. There's no minimum term. Cancel before your next billing date and you won't be charged again."),
         ("Will I get a reminder before I'm charged?", "Yes, we email you 3 days before every renewal."),
     ]),

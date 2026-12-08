@@ -77,7 +77,7 @@
 
   /* ---------- Pricing (packs + subscribe & save, shared cart in cart.js) ---------- */
   const C = window.ChoviesCart;
-  const PER_DAY = { trial: '£1.14 a day', p30: '83p a day', p60: '75p a day' };
+  const PER_DAY = { trial: '£1.14 a day', p30: '89p a day', p60: '80p a day' };
   const state = { pack: 'p30', plan: 'sub', qty: 1 };
   const subPlan = $('.plan input[value="sub"]'), oncePlan = $('.plan input[value="once"]');
   const unitPrice = () => { const p = C.CATALOG[state.pack].price; return state.plan === 'sub' ? +(p * (1 - C.SUB_OFF)).toFixed(2) : p; };
