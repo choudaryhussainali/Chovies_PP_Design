@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fredoka:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="home.css?v=pack3" />
+  <link rel="stylesheet" href="site.css?v=1" />
 </head>
 <body>
 
@@ -50,14 +51,11 @@
     <div class="container header__inner">
       <button class="icon-btn header__menu" aria-label="Open menu" data-menu-open><svg><use href="#i-menu"/></svg></button>
       <nav class="header__nav" aria-label="Primary">
-        <a href="product.html">Shop</a>
-        <a href="#why">Why DHA</a>
-        <a href="#how">How it's made</a>
-        <a href="#faq">FAQs</a>
+        <a href="shop.html">Shop</a><a href="index.html#why">Why DHA</a><a href="process.html">How it's made</a><a href="about.html">Our story</a><a href="faq.html">FAQs</a>
       </nav>
       <a href="index.html" class="header__logo" aria-label="Chovies home"><img src="images/logo-navy.png" alt="Chovies" width="640" height="146" /></a>
       <div class="header__actions">
-        <button class="icon-btn" aria-label="Account"><svg><use href="#i-user"/></svg></button>
+        <a class="icon-btn header__account" href="account.html" aria-label="Account"><svg><use href="#i-user"/></svg></a>
         <button class="cart-btn" data-cart-open aria-label="Open cart">
           <svg><use href="#i-bag"/></svg><span class="cart-btn__label">Cart</span><span class="cart-btn__count" data-cart-count>0</span>
         </button>
@@ -70,7 +68,7 @@
     <div class="drawer__panel">
       <div class="drawer__head"><img src="images/logo-navy.png" alt="Chovies" class="drawer__logo" /><button class="icon-btn" data-menu-close aria-label="Close menu"><svg><use href="#i-x"/></svg></button></div>
       <nav class="drawer__nav">
-        <a href="product.html">Shop</a><a href="#why" data-menu-close>Why DHA</a><a href="#how" data-menu-close>How it's made</a><a href="#shop" data-menu-close>Packs</a><a href="#faq" data-menu-close>FAQs</a>
+        <a href="shop.html">Shop</a><a href="index.html#why">Why DHA</a><a href="process.html">How it's made</a><a href="about.html">Our story</a><a href="faq.html">FAQs</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a><a href="account.html">Account</a>
       </nav>
     </div>
     <div class="drawer__scrim" data-menu-close></div>
@@ -374,7 +372,7 @@
           <span class="eyebrow eyebrow--tang">Good questions</span>
           <h2>The quick answers.</h2>
           <p>Still curious? Our team of real humans is happy to help.</p>
-          <a href="#" class="link-arrow">Contact us <svg><use href="#i-arrow"/></svg></a>
+          <a href="contact.html" class="link-arrow">Contact us <svg><use href="#i-arrow"/></svg></a>
         </div>
         <div class="accordion accordion--lg" data-accordion>
           <details><summary>Is there any fish in Chovies?<svg><use href="#i-plus"/></svg></summary><div class="accordion__body"><p>No. Our DHA comes from algae, the same place fish get theirs. There is no fish oil in Chovies.</p></div></details>
@@ -419,7 +417,7 @@
   <footer class="footer">
     <svg class="footer__wave" viewBox="0 0 1400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V40c40-30 100-30 140 0s100 30 140 0 100-30 140 0 100 30 140 0 100-30 140 0 100 30 140 0 100-30 140 0 100 30 140 0 100-30 140 0 100 30 140 0V80z" fill="currentColor"/></svg>
     <div class="footer__inner">
-      <div class="container footer__grid">
+      <div class="container footer__grid footer__grid--4">
         <div class="footer__brand">
           <img src="images/logo-white.png" alt="Chovies" class="footer__logo" />
           <p>Psst… get routine tips, the three-question checklist and 10% off your first order.</p>
@@ -428,13 +426,14 @@
             <button class="btn btn--yellow" type="submit">Join</button>
           </form>
         </div>
-        <div class="footer__col"><h4>Shop</h4><a href="product.html">Chovies DHA</a><a href="#shop">Packs</a><a href="#shop">Subscribe &amp; save</a></div>
-        <div class="footer__col"><h4>Learn</h4><a href="#how">How it's made</a><a href="#why">Why DHA</a><a href="#faq">FAQs</a></div>
-        <div class="footer__col"><h4>Help</h4><a href="#">Contact</a><a href="#">Shipping</a><a href="#">Returns</a></div>
+        <div class="footer__col"><h4>Shop</h4><a href="shop.html">Shop all</a><a href="product.html">Chovies DHA</a><a href="collection.html">Subscribe &amp; save</a><a href="shop.html#gift">Gift cards</a></div>
+        <div class="footer__col"><h4>Learn</h4><a href="about.html">Our story</a><a href="process.html">How it's made</a><a href="ingredients.html">What's inside</a><a href="journal.html">Journal</a></div>
+        <div class="footer__col"><h4>Help</h4><a href="faq.html">FAQs</a><a href="contact.html">Contact us</a><a href="shipping.html">Delivery</a><a href="returns.html">Returns</a><a href="account.html">My account</a></div>
       </div>
       <div class="container footer__legal">
+        <nav class="footer__policies" aria-label="Policies"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="shipping.html">Shipping policy</a><a href="returns.html">Returns &amp; refunds</a><a href="subscription-terms.html">Subscription terms</a><a href="cookies.html">Cookie policy</a><a href="accessibility.html">Accessibility</a></nav>
         <p>† Subject to final certification and the certificate of analysis. Food supplements should not replace a varied, balanced diet and healthy lifestyle. Do not exceed one Chovies a day. Supervise children while they chew. Speak to your GP or pharmacist if you have questions.</p>
-        <p>© 2026 Chovies. All rights reserved.</p>
+        <div class="footer__base"><p>© 2026 Chovies. All rights reserved.</p><ul class="pay-chips" aria-label="Payment methods"><li>Visa</li><li>Mastercard</li><li>Amex</li><li>PayPal</li><li>Apple Pay</li><li>Google Pay</li></ul></div>
       </div>
     </div>
   </footer>
@@ -442,17 +441,19 @@
   <div class="drawer drawer--right" data-cart aria-hidden="true">
     <div class="drawer__panel">
       <div class="drawer__head"><h3>Your cart</h3><button class="icon-btn" data-cart-close aria-label="Close cart"><svg><use href="#i-x"/></svg></button></div>
-      <div class="ship-meter"><p data-ship-text>You're $60.00 away from free shipping</p><div class="ship-meter__bar"><i data-ship-bar></i></div></div>
+      <div class="ship-meter"><p data-ship-text>Free UK delivery on orders over £30</p><div class="ship-meter__bar"><i data-ship-bar></i></div></div>
       <div class="cart-items" data-cart-items></div>
       <div class="drawer__foot">
-        <div class="cart-total"><span>Subtotal</span><b data-cart-total>$0.00</b></div>
-        <button class="btn btn--primary btn--block">Checkout</button>
-        <p class="small muted center">Taxes calculated at checkout</p>
+        <div class="cart-total"><span>Subtotal</span><b data-cart-total>£0.00</b></div>
+        <a href="cart.html" class="btn btn--primary btn--block">Checkout <svg><use href="#i-lock"/></svg></a>
+        <a href="cart.html" class="drawer__viewcart">View full cart</a>
+        <p class="small muted center">Delivery and discounts calculated at checkout</p>
       </div>
     </div>
     <div class="drawer__scrim" data-cart-close></div>
   </div>
 
   <script src="home.js?v=20261208b" defer></script>
+  <script src="cart.js?v=1" defer></script>
 </body>
 </html>

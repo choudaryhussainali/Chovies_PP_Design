@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Journal · Chovies</title>
+  <meta name="description" content="The Chovies Journal: routines, lunchboxes and honest answers for parents." />
+  <meta name="theme-color" content="#2C2D42" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fredoka:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home.css?v=pack3" />
+  <link rel="stylesheet" href="site.css?v=1" />
+</head>
+<body class="">
+  <!-- SVG sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z M9 8V6.5a3 3 0 016 0V8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 20c1.4-3.6 4.2-5.3 7.5-5.3s6.1 1.7 7.5 5.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 64 40"><path d="M16 38C7.7 38 2 32.6 2 25.8c0-6.4 5-11.4 11.3-11.8C15.2 7 21.6 2 29.3 2c8.5 0 15.4 5.9 16.6 13.7C55.2 15.6 62 21.3 62 28.4 62 34 57.7 38 51.6 38z" fill="currentColor"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l7-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.6 12l2.4 2.4 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3zM14 9.5h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="#fff" stroke="currentColor" stroke-width="1.9"/><circle cx="17" cy="17.5" r="1.8" fill="#fff" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0112 7.4 4.3 4.3 0 0119.5 10c0 5.6-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 7.5l7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 011.5 1.5v8a1.5 1.5 0 01-1.5 1.5H10l-4.5 3.5V16.5H5A1.5 1.5 0 013.5 15V7A1.5 1.5 0 015 5.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S9.5 9 12 9zm0 0c2-4 6-4 6-1.5S14.5 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M5 11V9.5A3.5 3.5 0 018.5 6H18m0 0l-3-3m3 3l-3 3M19 13v1.5a3.5 3.5 0 01-3.5 3.5H6m0 0l3 3m-3-3l3-3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10 3.5v6L5 18.5A1.5 1.5 0 006.3 20.5h11.4a1.5 1.5 0 001.3-2L14 9.5v-6M7.5 14.5h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <!-- Announcement -->
+  <div class="announce" role="region" aria-label="Announcements">
+    <div class="announce__track" data-rotator>
+      <p class="is-active">Free UK delivery on orders over £30.</p>
+      <p>Subscribe &amp; save 15% on every pack. Cancel anytime.</p>
+      <p>Join the list for 10% off your first order.</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" data-header>
+    <div class="container header__inner">
+      <button class="icon-btn header__menu" aria-label="Open menu" data-menu-open><svg><use href="#i-menu"/></svg></button>
+      <nav class="header__nav" aria-label="Primary">
+        <a href="shop.html">Shop</a><a href="index.html#why">Why DHA</a><a href="process.html">How it's made</a><a href="about.html">Our story</a><a href="faq.html">FAQs</a>
+      </nav>
+      <a href="index.html" class="header__logo" aria-label="Chovies home"><img src="images/logo-navy.png" alt="Chovies" width="640" height="146" /></a>
+      <div class="header__actions">
+        <a class="icon-btn header__account" href="account.html" aria-label="Account"><svg><use href="#i-user"/></svg></a>
+        <button class="cart-btn" data-cart-open aria-label="Open cart">
+          <svg><use href="#i-bag"/></svg><span class="cart-btn__label">Cart</span><span class="cart-btn__count" data-cart-count>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="drawer drawer--left" data-menu aria-hidden="true">
+    <div class="drawer__panel">
+      <div class="drawer__head"><img src="images/logo-navy.png" alt="Chovies" class="drawer__logo" /><button class="icon-btn" data-menu-close aria-label="Close menu"><svg><use href="#i-x"/></svg></button></div>
+      <nav class="drawer__nav">
+        <a href="shop.html">Shop</a><a href="index.html#why">Why DHA</a><a href="process.html">How it's made</a><a href="about.html">Our story</a><a href="faq.html">FAQs</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a><a href="account.html">Account</a>
+      </nav>
+    </div>
+    <div class="drawer__scrim" data-menu-close></div>
+  </div>
+
+  <main>
+
+    <section class="jhead">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Journal</span></nav>
+        <div class="jhead__row"><div><span class="eyebrow eyebrow--sky">The Chovies Journal</span><h1>Small ideas for calmer mornings.</h1></div><p>Routines, lunchboxes and honest answers for parents of 4 to 12 year olds.</p></div>
+        <a href="article.html" class="jfeat reveal">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_105142_191b0fd8-8ac4-42bb-bcae-74d8231af6f8.png" alt="" />
+          <div class="jfeat__copy"><span class="post__cat">Featured · DHA basics · 5 min</span><h2>What is DHA, and where does it come from?</h2><p>Fish get their DHA from algae. Here's what that means for your family.</p><span class="link-arrow">Read the article <svg><use href="#i-arrow"/></svg></span></div>
+        </a>
+      </div>
+    </section>
+    <section class="section jlist">
+      <div class="container">
+        <div class="chips" data-filter-posts><button class="chip is-on" data-f="all">All</button><button class="chip" data-f="Behind the pack">Behind the pack</button><button class="chip" data-f="DHA basics">DHA basics</button><button class="chip" data-f="Lunchboxes">Lunchboxes</button><button class="chip" data-f="Picky eaters">Picky eaters</button><button class="chip" data-f="Routines">Routines</button></div>
+        <div class="post-grid">
+          <article class="post reveal" data-cat="Routines"><a href="article.html" class="post__img"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_102113_acf5fb69-5870-4f8a-b73c-350a1f09f7c3.png" alt="" loading="lazy" /></a><div class="post__body"><span class="post__cat">Routines · 4 min</span><h3><a href="article.html">The two-minute DHA morning routine</a></h3><p>How to make one Chovies a day stick, from the breakfast table to the school bag.</p></div></article>
+          <article class="post reveal" data-cat="Picky eaters"><a href="article.html" class="post__img"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_073518_7fab6959-99de-4af8-800f-ef7396f6d692.png" alt="" loading="lazy" /></a><div class="post__body"><span class="post__cat">Picky eaters · 6 min</span><h3><a href="article.html">When the fish fingers stay on the plate</a></h3><p>Gentle, pressure-free ideas for children who push certain foods away.</p></div></article>
+          <article class="post reveal" data-cat="DHA basics"><a href="article.html" class="post__img"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_105141_7b79af33-f238-48b2-a66b-d32beed332cd.png" alt="" loading="lazy" /></a><div class="post__body"><span class="post__cat">DHA basics · 5 min</span><h3><a href="article.html">What is DHA, and where does it come from?</a></h3><p>Fish get their DHA from algae. Here's what that means for your family.</p></div></article>
+          <article class="post reveal" data-cat="Lunchboxes"><a href="article.html" class="post__img"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_105142_191b0fd8-8ac4-42bb-bcae-74d8231af6f8.png" alt="" loading="lazy" /></a><div class="post__body"><span class="post__cat">Lunchboxes · 3 min</span><h3><a href="article.html">Five bright lunchbox ideas for the school week</a></h3><p>Colourful, easy combinations that come home eaten.</p></div></article>
+          <article class="post reveal" data-cat="Routines"><a href="article.html" class="post__img"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_102236_3fd0801b-50b4-4b10-8ecb-f3a3386f290b.png" alt="" loading="lazy" /></a><div class="post__body"><span class="post__cat">Routines · 4 min</span><h3><a href="article.html">Packing for school without the morning rush</a></h3><p>A calm checklist for busy weekday mornings.</p></div></article>
+          <article class="post reveal" data-cat="Behind the pack"><a href="article.html" class="post__img"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_102123_7442a196-02b2-4482-8e1b-326d1dfc633e.png" alt="" loading="lazy" /></a><div class="post__body"><span class="post__cat">Behind the pack · 3 min</span><h3><a href="article.html">Why every Chovies is sealed on its own</a></h3><p>Oxygen, nitrogen and why we skipped the tub.</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="section news-band">
+      <div class="container news-band__card reveal">
+        <div><span class="eyebrow">The list</span><h2>One useful email a fortnight.</h2><p>Routine tips, new articles and 10% off your first order.</p></div>
+        <form class="newsletter newsletter--light" data-newsletter><input type="email" placeholder="Your email" aria-label="Email address" required /><button class="btn btn--navy" type="submit">Join</button></form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <svg class="footer__wave" viewBox="0 0 1400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V40c40-30 100-30 140 0s100 30 140 0 100-30 140 0 100 30 140 0 100-30 140 0 100 30 140 0 100-30 140 0 100 30 140 0 100-30 140 0 100 30 140 0V80z" fill="currentColor"/></svg>
+    <div class="footer__inner">
+      <div class="container footer__grid footer__grid--4">
+        <div class="footer__brand">
+          <img src="images/logo-white.png" alt="Chovies" class="footer__logo" />
+          <p>Psst… get routine tips, the three-question checklist and 10% off your first order.</p>
+          <form class="newsletter" data-newsletter>
+            <input type="email" placeholder="Your email" aria-label="Email address" required />
+            <button class="btn btn--yellow" type="submit">Join</button>
+          </form>
+        </div>
+        <div class="footer__col"><h4>Shop</h4><a href="shop.html">Shop all</a><a href="product.html">Chovies DHA</a><a href="collection.html">Subscribe &amp; save</a><a href="shop.html#gift">Gift cards</a></div>
+        <div class="footer__col"><h4>Learn</h4><a href="about.html">Our story</a><a href="process.html">How it's made</a><a href="ingredients.html">What's inside</a><a href="journal.html">Journal</a></div>
+        <div class="footer__col"><h4>Help</h4><a href="faq.html">FAQs</a><a href="contact.html">Contact us</a><a href="shipping.html">Delivery</a><a href="returns.html">Returns</a><a href="account.html">My account</a></div>
+      </div>
+      <div class="container footer__legal">
+        <nav class="footer__policies" aria-label="Policies"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="shipping.html">Shipping policy</a><a href="returns.html">Returns &amp; refunds</a><a href="subscription-terms.html">Subscription terms</a><a href="cookies.html">Cookie policy</a><a href="accessibility.html">Accessibility</a></nav>
+        <p>† Subject to final certification and the certificate of analysis. Food supplements should not replace a varied, balanced diet and healthy lifestyle. Do not exceed one Chovies a day. Supervise children while they chew. Speak to your GP or pharmacist if you have questions.</p>
+        <div class="footer__base"><p>© 2026 Chovies. All rights reserved.</p><ul class="pay-chips" aria-label="Payment methods"><li>Visa</li><li>Mastercard</li><li>Amex</li><li>PayPal</li><li>Apple Pay</li><li>Google Pay</li></ul></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer drawer--right" data-cart aria-hidden="true">
+    <div class="drawer__panel">
+      <div class="drawer__head"><h3>Your cart</h3><button class="icon-btn" data-cart-close aria-label="Close cart"><svg><use href="#i-x"/></svg></button></div>
+      <div class="ship-meter"><p data-ship-text>Free UK delivery on orders over £30</p><div class="ship-meter__bar"><i data-ship-bar></i></div></div>
+      <div class="cart-items" data-cart-items></div>
+      <div class="drawer__foot">
+        <div class="cart-total"><span>Subtotal</span><b data-cart-total>£0.00</b></div>
+        <a href="cart.html" class="btn btn--primary btn--block">Checkout <svg><use href="#i-lock"/></svg></a>
+        <a href="cart.html" class="drawer__viewcart">View full cart</a>
+        <p class="small muted center">Delivery and discounts calculated at checkout</p>
+      </div>
+    </div>
+    <div class="drawer__scrim" data-cart-close></div>
+  </div>
+
+  <script src="home.js?v=20261208b" defer></script>
+  <script src="cart.js?v=1" defer></script>
+  <script src="site.js?v=1" defer></script>
+</body>
+</html>

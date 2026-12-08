@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const money = n => '$' + n.toFixed(2);
+  const money = n => '£' + n.toFixed(2);
 
   /* ---------- Announcement rotator ---------- */
   const rot = $('[data-rotator]');
@@ -75,35 +75,33 @@
     if (Math.abs(dx) > 40) show(gi + (dx < 0 ? 1 : -1)); sx = null;
   });
 
-  /* ---------- Pricing ---------- */
-  const BASE = 34, SUB_OFF = 0.20, GUMMIES = 28;
-  const state = { bags: 1, off: 0, plan: 'sub', qty: 1 };
-  const unitPrice = () => {
-    const bundle = BASE * state.bags * (1 - state.off / 100);
-    return state.plan === 'sub' ? bundle * (1 - SUB_OFF) : bundle;
-  };
+  /* ---------- Pricing (packs + subscribe & save, shared cart in cart.js) ---------- */
+  const C = window.ChoviesCart;
+  const PER_DAY = { trial: '£1.14 a day', p30: '83p a day', p60: '75p a day' };
+  const state = { pack: 'p30', plan: 'sub', qty: 1 };
+  const subPlan = $('.plan input[value="sub"]'), oncePlan = $('.plan input[value="once"]');
+  const unitPrice = () => { const p = C.CATALOG[state.pack].price; return state.plan === 'sub' ? +(p * (1 - C.SUB_OFF)).toFixed(2) : p; };
   const render = () => {
-    const bundle = BASE * state.bags * (1 - state.off / 100);
-    const sub = bundle * (1 - SUB_OFF);
-    $('[data-price-sub]').textContent = money(sub);
-    $('[data-price-compare]').textContent = money(BASE * state.bags);
-    $('[data-price-once]').textContent = money(bundle);
-    const total = unitPrice() * state.qty;
-    $('[data-atc-price]').textContent = money(total);
+    const p = C.CATALOG[state.pack];
+    const canSub = p.subscribable;
+    subPlan.disabled = !canSub; subPlan.closest('.plan').classList.toggle('is-disabled', !canSub);
+    if (!canSub && state.plan === 'sub') { state.plan = 'once'; oncePlan.checked = true; }
+    $$('.plan').forEach(pl => pl.classList.toggle('is-active', pl.querySelector('input').checked));
+    $('[data-price-sub]').textContent = canSub ? money(p.price * (1 - C.SUB_OFF)) : 'Not available';
+    $('[data-price-compare]').textContent = canSub ? money(p.price) : '';
+    $('[data-price-once]').textContent = money(p.price);
+    $('[data-atc-price]').textContent = money(unitPrice() * state.qty);
     $('[data-sticky-price]').textContent = money(unitPrice());
-    $('[data-per-gummy]').textContent = money(unitPrice() / (GUMMIES * state.bags)) + ' per gummy';
+    $('[data-per-gummy]').textContent = PER_DAY[state.pack];
     const stickyLabel = $('.sticky-atc__info span');
     stickyLabel.lastChild.textContent = state.plan === 'sub' ? ' · Subscribe & save' : ' · One-time';
   };
   $$('.bundle').forEach(b => b.addEventListener('click', () => {
     $$('.bundle').forEach(x => { x.classList.remove('is-active'); x.setAttribute('aria-checked', 'false'); });
     b.classList.add('is-active'); b.setAttribute('aria-checked', 'true');
-    state.bags = +b.dataset.bags; state.off = +b.dataset.off; render();
+    state.pack = b.dataset.pack; render();
   }));
-  $$('.plan input').forEach(inp => inp.addEventListener('change', () => {
-    $$('.plan').forEach(p => p.classList.toggle('is-active', p.contains(inp) && inp.checked));
-    state.plan = inp.value; render();
-  }));
+  $$('.plan input').forEach(inp => inp.addEventListener('change', () => { state.plan = inp.value; render(); }));
   const qtyInput = $('[data-qty-input]');
   $$('[data-qty]').forEach(b => b.addEventListener('click', () => {
     state.qty = Math.max(1, Math.min(10, state.qty + +b.dataset.qty)); qtyInput.value = state.qty; render();
@@ -114,54 +112,16 @@
   render();
 
   /* ---------- Cart ---------- */
-  const cartItems = [];
-  const FREE_SHIP = 60;
   const toast = $('[data-toast]');
   let toastT;
   const showToast = msg => { toast.textContent = msg; toast.classList.add('is-visible'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('is-visible'), 2400); };
-  const renderCart = () => {
-    const wrap = $('[data-cart-items]');
-    const count = cartItems.reduce((a, c) => a + c.qty, 0);
-    const total = cartItems.reduce((a, c) => a + c.qty * c.price, 0);
-    const countEl = $('[data-cart-count]');
-    countEl.textContent = count; countEl.classList.remove('bump'); void countEl.offsetWidth; countEl.classList.add('bump');
-    $('[data-cart-total]').textContent = money(total);
-    const left = Math.max(0, FREE_SHIP - total);
-    $('[data-ship-text]').textContent = left > 0 ? `You're ${money(left)} away from free shipping` : 'Yay! You’ve unlocked free shipping';
-    $('[data-ship-bar]').style.width = Math.min(100, (total / FREE_SHIP) * 100) + '%';
-    if (!cartItems.length) {
-      wrap.innerHTML = '<div class="cart-empty"><svg><use href="#i-cloud"/></svg><p>Your cart is as light as a cloud.</p></div>';
-      return;
-    }
-    wrap.innerHTML = cartItems.map((c, i) => `
-      <div class="cart-item">
-        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_37yCYGC6O0lUVz3MKHk444xou91/hf_20261208_102246_0e821c13-1939-40fc-aa02-fa7330c985a5.png" alt="" />
-        <div class="cart-item__info">
-          <b>Kid’s Brain Health Chovies</b>
-          <span>${c.bags} bag${c.bags > 1 ? 's' : ''} · ${c.plan === 'sub' ? 'Every 30 days' : 'One-time'}</span>
-          <span>Qty ${c.qty}</span>
-          <button class="cart-item__remove" data-remove="${i}">Remove</button>
-        </div>
-        <span class="cart-item__price">${money(c.qty * c.price)}</span>
-      </div>`).join('');
-  };
-  $('[data-cart-items]').addEventListener('click', e => {
-    const r = e.target.closest('[data-remove]'); if (!r) return;
-    cartItems.splice(+r.dataset.remove, 1); renderCart();
-  });
   $$('[data-add-to-cart]').forEach(btn => btn.addEventListener('click', () => {
-    const key = `${state.bags}-${state.plan}`;
-    const existing = cartItems.find(c => c.key === key);
-    if (existing) existing.qty += state.qty;
-    else cartItems.push({ key, bags: state.bags, plan: state.plan, qty: state.qty, price: unitPrice() });
-    renderCart();
+    C.add(state.pack, state.plan, state.qty);
     const label = btn.querySelector('span') || btn;
     const prev = label.textContent; label.textContent = 'Added!';
     setTimeout(() => { label.textContent = prev; }, 1400);
     setTimeout(() => openDrawer(cart), 350);
   }));
-  renderCart();
-  $('[data-cart-count]').classList.remove('bump');
 
   /* ---------- Sticky add to cart ---------- */
   const sticky = $('[data-sticky-atc]');
@@ -253,5 +213,5 @@
 
   /* ---------- Newsletter ---------- */
   const nl = $('[data-newsletter]');
-  nl && nl.addEventListener('submit', e => { e.preventDefault(); nl.reset(); showToast('You’re on the list. Sweet dreams!'); });
+  nl && nl.addEventListener('submit', e => { e.preventDefault(); nl.reset(); showToast('You’re on the list. Welcome!'); });
 })();
