@@ -68,40 +68,22 @@ sup { font-size: .55em; line-height: 0; position: relative; top: -.6em; vertical
 
 /* ---------- Stat ---------- */
 .h-stat { background: var(--paper); padding-top: clamp(48px, 7vw, 96px); }
-.h-stat__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(36px, 6vw, 88px); align-items: center; }
-.h-stat__title { margin-top: 16px; }
+.h-stat__grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(36px, 7vw, 110px); align-items: center; }
+.h-stat__photo { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: var(--sky-tint); }
+.h-stat__photo img { width: 100%; height: 100%; object-fit: cover; }
+.h-stat__photo figcaption { position: absolute; left: 18px; bottom: 18px; background: rgba(255,252,244,.92); backdrop-filter: blur(8px); color: var(--navy); font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: var(--r-pill); }
+.h-stat__title { margin-top: 18px; max-width: 16ch; }
 .h-stat__title span { color: var(--peach-ink); white-space: nowrap; }
-.h-stat__lede { margin-top: 18px; font-size: 17px; line-height: 1.65; color: var(--navy-80); max-width: 520px; }
-.h-stat__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 34px 0 0; padding-top: 26px; border-top: 1px solid var(--hair); max-width: 540px; }
-.h-stat__facts div { padding-right: 18px; }
-.h-stat__facts div + div { padding-left: 18px; border-left: 1px solid var(--hair); }
-.h-stat__facts dt { font-family: var(--f-display); font-weight: 600; font-size: clamp(22px, 2vw, 28px); letter-spacing: -.02em; color: var(--navy); }
-.h-stat__facts dd { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--navy-60); }
-.h-dial { margin: 0; position: relative; background: var(--sky-tint); border-radius: 36px; padding: clamp(28px, 3.4vw, 44px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(22px, 3vw, 40px); align-items: center; overflow: hidden; }
-.h-dial::before { content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%; background: rgba(255,255,255,.55); top: -120px; left: -90px; pointer-events: none; }
-.h-dial__ring { position: relative; aspect-ratio: 1; max-width: 300px; width: 100%; }
-.h-dial__ring svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
-.h-dial__ring circle { fill: none; stroke-width: 12; stroke-linecap: round; }
-.h-dial__ring::after { content: ""; position: absolute; inset: 17%; border-radius: 50%; background: var(--white); box-shadow: 0 18px 40px -18px rgba(31,111,178,.35); }
-.h-dial__track { stroke: var(--white); }
-.h-dial__val { stroke: var(--peach-ink); stroke-dasharray: 0 100; transition: stroke-dasharray 1.6s var(--ease) .3s; }
-.reveal.is-visible .h-dial__val { stroke-dasharray: var(--p) 100; }
-.h-dial__centre { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; text-align: center; gap: 4px; }
-.h-dial__centre strong { font-family: var(--f-display); font-weight: 600; font-size: clamp(46px, 5vw, 64px); line-height: 1; letter-spacing: -.04em; color: var(--navy); }
-.h-dial__centre small { font-size: .42em; margin-left: 3px; letter-spacing: 0; color: var(--peach-ink); }
-.h-dial__k { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sky-ink); }
-.h-dial__of { font-size: 13px; color: var(--navy-60); }
-.h-dial__week { position: relative; display: grid; gap: 14px; }
-.h-dial__week ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-.h-dial__week li { display: grid; justify-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: var(--navy-60); }
-.h-dial__week i { width: 100%; max-width: 22px; aspect-ratio: 1 / 2.6; border-radius: 999px; background: var(--white); box-shadow: inset 0 0 0 1px rgba(31,111,178,.12); }
-.h-dial__week li.is-eaten i { background: var(--peach-ink); box-shadow: none; transform-origin: bottom; }
-.h-dial__week li.is-eaten { color: var(--peach-ink); }
-.h-dial__legend { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--navy-60); }
-.h-dial__legend .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.h-dial__legend .dot--eat { background: var(--peach-ink); }
-.h-dial__legend .dot--miss { background: var(--white); box-shadow: inset 0 0 0 1px rgba(31,111,178,.25); margin-left: 10px; }
-.h-dial figcaption { position: relative; grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid rgba(31,111,178,.12); font-size: 12.5px; color: var(--navy-60); }
+.h-stat__lede { margin-top: 18px; font-size: 17px; line-height: 1.65; color: var(--navy-80); max-width: 440px; }
+.h-figs { margin: clamp(32px, 4vw, 48px) 0 0; border-top: 1px solid var(--hair); }
+.h-figs__row { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); align-items: center; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--hair); }
+.h-figs dt { font-family: var(--f-display); font-weight: 600; font-size: clamp(54px, 6vw, 84px); line-height: .9; letter-spacing: -.045em; color: var(--navy); }
+.h-figs dt span { font-size: .38em; letter-spacing: 0; margin-left: 4px; color: var(--navy-60); }
+.h-figs__row--low dt { color: var(--peach-ink); }
+.h-figs__row--low dt span { color: var(--peach-ink); opacity: .7; }
+.h-figs dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--navy-60); }
+.h-figs dd b { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
+.h-stat__src { margin: 16px 0 0; font-size: 12.5px; color: var(--navy-60); }
 
 /* ---------- Proofs ---------- */
 .h-proofs { background: var(--paper); }
@@ -272,10 +254,8 @@ sup { font-size: .55em; line-height: 0; position: relative; top: -.6em; vertical
   .h-sticker b { font-size: 26px; } .h-sticker small { font-size: 13px; } .h-sticker span { font-size: 9.5px; max-width: 70px; }
   .h-clouds { height: 70px; }
   .h-hero { padding-bottom: 100px; }
-  .h-dial { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-  .h-dial__ring { max-width: 240px; }
-  .h-dial__week { width: 100%; max-width: 320px; }
-  .h-stat__facts dd { font-size: 12px; }
+  .h-stat__photo { aspect-ratio: 5 / 4; }
+  .h-figs__row { grid-template-columns: 130px minmax(0, 1fr); gap: 16px; }
   .h-steps { grid-template-columns: minmax(0, 1fr); }
   .h-step { min-height: 0; }
   .h-step h3 { margin-top: 14px; }
