@@ -196,11 +196,11 @@ sup { font-size: .55em; line-height: 0; position: relative; top: -.6em; vertical
 .h-vid { position: relative; flex: 0 0 clamp(210px, 20vw, 260px); aspect-ratio: 9 / 15; border-radius: 28px; overflow: hidden; scroll-snap-align: start; background: var(--navy); }
 .h-vid img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
 .h-vid:hover img { transform: scale(1.05); }
-.h-vid::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(to top, rgba(32,40,66,.8), rgba(32,40,66,0)); }
+.h-vid::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(to top, rgba(32,40,66,.78), rgba(32,40,66,.35) 55%, rgba(32,40,66,0)); }
 .h-vid__tag { position: absolute; top: 14px; left: 14px; z-index: 2; background: var(--white); color: var(--navy); font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: var(--r-pill); }
-.h-vid__play { position: absolute; top: 50%; left: 50%; z-index: 2; width: 54px; height: 54px; border-radius: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; background: rgba(255,255,255,.92); color: var(--navy); transition: transform .3s var(--ease); }
-.h-vid__play svg { font-size: 20px; margin-left: 3px; }
-.h-vid:hover .h-vid__play { transform: translate(-50%, -50%) scale(1.08); }
+.h-vid__play { position: absolute; top: 12px; right: 12px; z-index: 2; width: 42px; height: 42px; border-radius: 50%; box-shadow: 0 6px 16px rgba(32,40,66,.12); display: grid; place-items: center; background: rgba(255,255,255,.92); color: var(--navy); transition: transform .3s var(--ease); }
+.h-vid__play svg { font-size: 16px; margin-left: 2px; }
+.h-vid:hover .h-vid__play { transform: scale(1.08); }
 .h-vid p { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; margin: 0; color: var(--white); font-family: var(--f-display); font-weight: 500; font-size: 17px; line-height: 1.3; }
 
 /* ---------- FAQ / CTA ---------- */
